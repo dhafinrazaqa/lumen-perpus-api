@@ -13,6 +13,19 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->bind(
+            \App\Repositories\Contracts\BookRepositoryInterface::class,
+            \App\Repositories\Eloquent\BookRepository::class
+        );
+
+        $this->app->bind(
+            \App\Repositories\Contracts\UserRepositoryInterface::class,
+            \App\Repositories\Eloquent\UserRepository::class
+        );
+
+        $this->app->bind(
+            \App\Repositories\Contracts\BorrowRepositoryInterface::class,
+            \App\Repositories\Eloquent\BorrowRepository::class
+        );
     }
 }
