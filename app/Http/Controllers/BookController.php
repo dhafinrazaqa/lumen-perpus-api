@@ -50,4 +50,34 @@ class BookController extends Controller
             ], 500);
         }
     }
+
+    public function update(Request $request, $id)
+    {
+        $book = $this->bookRepository->find($id);
+        if (!$book) {
+            return response()->json(['message' => 'Book not found'], 404);
+        }
+
+        $this->validate($request, [
+            'title' => 'sometimes|string|max:255',
+            'author' => 'sometimes|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        $this->bookRepository->update($request->all(), $id);
+
+        return response()->json($this->bookRepository->find($id), 200);
+    }
+
+    public function destroy($id)
+    {
+        $book = $this->bookRepository->find($id);
+        if (!$book) {
+            return response()->json(['message' => 'Book not found'], 404);
+        }
+
+        $this->bookRepository->delete($id);
+
+        return response()->json(['message' => 'Book successfully deleted'], 200);
+    }
 }
