@@ -27,6 +27,8 @@ $router->group(['prefix' => 'auth'], function () use ($router) {
 $router->group(['middleware' => 'auth'], function () use ($router) {
     $router->get('me', 'AuthController@me');
 
+    $router->put('profile', 'UserController@update');
+
     $router->get('books', 'BookController@index');
     $router->post('books', 'BookController@store');
     $router->get('books/{id}', 'BookController@show');
