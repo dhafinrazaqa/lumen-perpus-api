@@ -2,6 +2,8 @@
 
 /** @var \Laravel\Lumen\Routing\Router $router */
 
+use App\Http\Controllers\BorrowController;
+
 /*
 |--------------------------------------------------------------------------
 | Application Routes
@@ -30,4 +32,6 @@ $router->group(['middleware' => 'auth'], function () use ($router) {
     $router->get('books/{id}', 'BookController@show');
     $router->put('books/{id}', 'BookController@update');
     $router->delete('books/{id}', 'BookController@destroy');
+
+    $router->post('borrows', 'BorrowController@store');
 });

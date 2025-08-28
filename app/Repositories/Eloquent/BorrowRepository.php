@@ -11,4 +11,12 @@ class BorrowRepository extends BaseRepository implements BorrowRepositoryInterfa
     {
         parent::__construct($model);
     }
+
+    public function findActiveLoanByBook(int $bookId)
+    {
+        return $this->model
+            ->where('book_id', $bookId)
+            ->whereNull('returned_at')
+            ->first();
+    }
 }
