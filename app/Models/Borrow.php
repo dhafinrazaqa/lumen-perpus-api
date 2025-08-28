@@ -10,7 +10,9 @@ class Borrow extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'user_id', 'book_id'
+        'user_id',
+        'book_id',
+        'returned_at    '
     ];
 
     public function user()

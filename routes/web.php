@@ -34,4 +34,5 @@ $router->group(['middleware' => 'auth'], function () use ($router) {
     $router->delete('books/{id}', 'BookController@destroy');
 
     $router->post('borrows', 'BorrowController@store');
+    $router->put('borrows/{id}', 'BorrowController@update');
 });
