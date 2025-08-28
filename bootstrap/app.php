@@ -80,6 +80,7 @@ $app->configure('app');
 
 $app->routeMiddleware([
     'auth' => App\Http\Middleware\Authenticate::class,
+    'can' => \Illuminate\Auth\Middleware\Authorize::class,
 ]);
 
 /*

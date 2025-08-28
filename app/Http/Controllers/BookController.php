@@ -34,6 +34,8 @@ class BookController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorize('is-admin');
+
         $this->validate($request, [
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
@@ -53,6 +55,8 @@ class BookController extends Controller
 
     public function update(Request $request, $id)
     {
+        $this->authorize('is-admin');
+
         $book = $this->bookRepository->find($id);
         if (!$book) {
             return response()->json(['message' => 'Book not found'], 404);
@@ -71,6 +75,8 @@ class BookController extends Controller
 
     public function destroy($id)
     {
+        $this->authorize('is-admin');
+
         $book = $this->bookRepository->find($id);
         if (!$book) {
             return response()->json(['message' => 'Book not found'], 404);
