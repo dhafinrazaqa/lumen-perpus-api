@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Repositories\Contracts\BookRepositoryInterface;
+use Exception;
+use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
@@ -28,5 +30,24 @@ class BookController extends Controller
         }
 
         return response()->json($book);
+    }
+
+    public function store(Request $request)
+    {
+        $this->validate($request, [
+            'title' => 'required|string|max:255',
+            'author' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        try {
+            $book = $this->bookRepository->create($request->all());
+            return response()->json($book, 201);
+        } catch (Exception $e) {
+            return response()->json([
+                'message' => 'Failed to create book',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 }
